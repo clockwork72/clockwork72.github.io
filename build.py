@@ -10,6 +10,7 @@
 Run:  pip install -r requirements.txt && python build.py
 """
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -269,6 +270,12 @@ def main():
     inline_css(OUT, code_css)
     js = OUT / "assets" / "sky.js"
     js.write_text(rjsmin.jsmin(js.read_text(encoding="utf-8")), encoding="utf-8")
+    # Version the script URL, so a browser never pairs a new page with an old cached script.
+    v = hashlib.sha256(js.read_bytes()).hexdigest()[:10]
+    for page in OUT.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        if 'src="/assets/sky.js"' in text:
+            page.write_text(text.replace('src="/assets/sky.js"', f'src="/assets/sky.js?v={v}"'), encoding="utf-8")
     if not math_in_browser:
         for f in ("katex.min.js", "auto-render.min.js"):
             (OUT / "assets" / "katex" / f).unlink()
