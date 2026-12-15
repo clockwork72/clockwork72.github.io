@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>clockwork</title>
+  <meta name="description" content="Soufiane Essahli, PhD student at UM6P researching misinformation propagation in social media. CTF cryptography player.">
+  <meta property="og:title" content="clockwork">
+  <meta property="og:description" content="PhD student at UM6P researching misinformation propagation in social media. CTF cryptography player.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://clockwork72.github.io/">
+  <meta property="og:image" content="https://clockwork72.github.io/assets/img/necklace-og.jpg">
+  <meta property="og:image:alt" content="Hubble image of the Necklace Nebula">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c1130">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>try{if(localStorage.getItem("theme")==="day")document.documentElement.setAttribute("data-theme","day")}catch(e){}</script>
+</head>
+<body class="home">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <button class="theme-toggle" type="button" aria-pressed="false">
+    <span class="visually-hidden">Switch to daylight</span>
+    <svg class="icon-moon" viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M3 1h4v1H3zM2 2h2v1H2zM1 3h2v4H1zM2 7h2v1H2zM3 8h4v1H3zM7 7h1v1H7z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M4 0h2v1H4zM4 9h2v1H4zM0 4h1v2H0zM9 4h1v2H9zM3 3h4v4H3zM1 1h1v1H1zM8 1h1v1H8zM1 8h1v1H1zM8 8h1v1H8z"/></svg>
+  </button>
+
+  <main class="page">
+    <header class="masthead">
+      <h1 class="name">clockwork</h1>
+      <p class="role">PhD student in AI and cybersecurity at UM6P, Rabat</p>
+      <p class="links">(<a href="mailto:soufiane.essahli72@gmail.com">email</a>, <a href="/cv/Soufiane_Essahli_CV.pdf">cv</a>, <a href="https://apeiron.ink">blog</a>, <a href="https://github.com/clockwork72">github</a>, <a href="https://www.linkedin.com/in/soufiane-essahli/">linkedin</a>)</p>
+    </header>
+
+    <section class="intro">
+      <p>Hi, I'm Soufiane, an outcast nerd who is driven by curiosity and deep love for knowledge. I'm currently a PhD student at <a href="https://um6p.ma">UM6P</a>, where I research misinformation propagation in social media.</p>
+      <p>Outside research I play CTFs, mostly cryptography: RSA and lattice attacks, elliptic curves, hash-based signatures, usually in SageMath. I play as nh72 with VoidSec (formerly 0xNox), a team I founded.</p>
+      <p>I'm curious about complexity science, the history of science and philosophy, and I write essays on <a href="https://apeiron.ink">apeiron.ink</a>. I also led the astronomy club at UEMF, which is where the sky on this page comes from.</p>
+    </section>
+
+    <figure class="nebula">
+      <img class="night-only" src="/assets/img/necklace.png" width="416" height="189" alt="The Necklace Nebula: a blue-green glowing ring with bright knots, among scattered stars.">
+      <img class="day-only" src="/assets/img/necklace-832.jpg" srcset="/assets/img/necklace-832.jpg 832w, /assets/img/necklace-1664.jpg 1664w" sizes="(min-width: 55rem) 52rem, calc(100vw - 2.5rem)" width="832" height="378" loading="lazy" alt="The Necklace Nebula: a blue-green glowing ring with bright knots, among scattered stars.">
+      <figcaption>The Necklace Nebula, about 15,000 light-years away in Sagitta. Image: <a href="https://science.nasa.gov/asset/hubble/a-cosmic-necklace-larger-than-a-solar-system/">NASA, ESA and the Hubble Heritage Team (STScI/AURA)</a>.</figcaption>
+    </figure>
+
+    <section aria-labelledby="research">
+      <h2 id="research">Research</h2>
+      <article class="paper">
+        <p class="paper-title">Privacy Beyond the First Party Policy: Detecting Inconsistencies Across First- and Third-Party Privacy Policies</p>
+        <p class="paper-meta"><b>Soufiane Essahli</b>, Nouha Laamech, Imane Fouad, Cristiana Teixeira Santos, Anas Motii. <i>Proceedings on Privacy Enhancing Technologies (PoPETs)</i>, 2027, to appear.</p>
+      </article>
+      <p>Now I'm working on how fake news spreads on social networks: information cascades, Community Notes, and simulations with LLM agents.</p>
+    </section>
+
+    <section aria-labelledby="ctf">
+      <h2 id="ctf">CTF</h2>
+      <p>With VoidSec:</p>
+      <ul class="results">
+        <li>3rd, CSAW CTF MENA finals 2026, Abu Dhabi (third finals in a row)</li>
+        <li>Qualified to SAS CTF 2026 finals, Bali</li>
+        <li>Finals, Qiangwang Cup 2026, Nanjing</li>
+        <li>Finals, Midnight Flag CTF 2026, France</li>
+        <li>1st, Cyber Odyssey 2024, Morocco</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="writeups">
+      <h2 id="writeups">Writeups</h2>
+      <!-- WRITEUPS -->
+    </section>
+
+    <section aria-labelledby="music">
+      <h2 id="music">Playlist during research</h2>
+      <iframe class="spotify" title="Playlist during research, on Spotify" src="https://open.spotify.com/embed/playlist/3DeubNoyXpRXgVmRJHfew8?utm_source=generator&amp;theme=0" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </section>
+
+    <footer class="site-foot">
+      <p>The stars behind this page are the real sky above Rabat right now, from the Yale Bright Star Catalog.</p>
+      <p><a href="https://github.com/clockwork72/clockwork72.github.io">Source on GitHub</a>.</p>
+    </footer>
+  </main>
+
+  <script src="/assets/sky.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+@import url("fonts.css");
+
+/* Night sky is the default. "Day" is the optional light theme. */
+:root {
+  --sky: #0c1130;
+  --raised: #151b42;
+  --text: #e7e5f3;
+  --muted: #a3a8cc;
+  --link: #8fe3d4;      /* [O III] 500.7 nm, the teal of planetary nebulae */
+  --link-hover: #c6f4eb;
+  --rule: #272e5e;
+  --pixel: "Departure Mono", ui-monospace, monospace;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme="day"] {
+  --sky: #e8ecf8;
+  --raised: #dce2f3;
+  --text: #161b3d;
+  --muted: #4b5179;
+  --link: #0b6b5f;
+  --link-hover: #084d45;
+  --rule: #c2c9e5;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--sky);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sky);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+}
+
+/* Star field: drawn small, scaled up without smoothing so stars stay square. */
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+:root[data-theme="day"] #sky { display: none; }
+
+/* No z-index here, so the nebula image can blend with the star canvas behind. */
+.page {
+  position: relative;
+  max-width: 40.5rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px dashed var(--link);
+  outline-offset: 3px;
+}
+
+/* ---------- Home ---------- */
+
+.masthead { padding-top: clamp(4.5rem, 14vh, 9rem); }
+
+.name {
+  margin: 0;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: 3.4375rem; /* 55px: Departure Mono is drawn on an 11px grid */
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  margin: 0.9rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.links {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+
+.home h2 {
+  margin: 3.2rem 0 0.9rem;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.intro { margin-top: 2.6rem; }
+
+.spotify { display: block; border: 0; border-radius: 12px; }
+
+/* Hubble photo, wider than the text and pixelated like the sky (2 CSS px per pixel).
+   At night its black sky is screened away so the nebula sits in the live star field. */
+.nebula {
+  --fig-w: min(52rem, calc(100vw - 2.5rem));
+  width: var(--fig-w);
+  margin: 2.8rem 0 0 calc((100% - var(--fig-w)) / 2);
+}
+.nebula img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nebula .night-only {
+  image-rendering: pixelated;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent);
+  mask-image: radial-gradient(closest-side, #000 60%, transparent);
+}
+/* In daylight: the full-quality photo (lazy, so night visitors never download it). */
+.nebula .day-only { display: none; }
+:root[data-theme="day"] .nebula .night-only { display: none; }
+:root[data-theme="day"] .nebula .day-only { display: block; }
+.nebula figcaption {
+  width: min(100%, 38rem);
+  margin: 0.4rem auto 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.intro p, .home section > p { margin: 0 0 1rem; }
+
+.paper { margin: 0 0 1.6rem; }
+.paper-title {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.paper-meta {
+  margin: 0.25rem 0 0.45rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.paper-meta b { color: var(--text); font-weight: 600; }
+.paper p:last-child { margin: 0; }
+
+.results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.results li {
+  position: relative;
+  margin: 0 0 0.55rem;
+  padding-left: 1.4rem;
+}
+/* A four-point pixel star as the bullet. */
+.results li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.62em;
+  width: 2px;
+  height: 2px;
+  background: var(--text);
+  box-shadow:
+    2px 0 var(--text), -2px 0 var(--text),
+    0 2px var(--text), 0 -2px var(--text);
+}
+
+.writeups {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.writeups li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  column-gap: 1rem;
+  margin: 0 0 1rem;
+}
+.writeups time {
+  color: var(--muted);
+  font-size: 1rem;
+  padding-top: 0.08rem;
+}
+.writeups p {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.site-foot {
+  margin-top: 4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.site-foot p { margin: 0 0 0.4rem; }
+
+/* Theme switch: a small pixel icon in the corner. */
+.theme-toggle {
+  position: fixed;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--sky);
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--muted); }
+.theme-toggle svg { width: 20px; height: 20px; shape-rendering: crispEdges; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="day"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="day"] .theme-toggle .icon-moon { display: none; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Writeup pages ---------- */
+
+.topbar { padding-top: 1.6rem; }
+.topbar a {
+  font-family: var(--pixel);
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--text);
+}
+.topbar a:hover { color: var(--link); }
+
+.post h1 {
+  margin: 3rem 0 0.4rem;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: 2.75rem;
+  line-height: 1.15;
+}
+.post .post-meta {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.post h2, .post h3, .post h4 {
+  font-family: var(--pixel);
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 2.4rem 0 0.7rem;
+}
+.post h2 { font-size: 1.375rem; }
+.post h3 { font-size: 1.2rem; }
+.post h4 { font-size: 1.05rem; }
+.post p, .post ul, .post ol { margin: 0 0 1rem; }
+.post img { max-width: 100%; height: auto; }
+.post kbd { font: inherit; }
+.post table { border-collapse: collapse; margin: 0 0 1.2rem; font-size: 1rem; }
+.post th, .post td { border: 1px solid var(--rule); padding: 0.3rem 0.6rem; text-align: left; }
+
+.toc {
+  margin: 0 0 2rem;
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--rule);
+  font-size: 1rem;
+}
+.toc p { margin: 0 0 0.3rem; color: var(--muted); }
+.toc ul { margin: 0; padding-left: 1.1rem; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  font-variant-numeric: normal;
+}
+:not(pre) > code {
+  padding: 0.08em 0.3em;
+  background: var(--raised);
+}
+
+/* Code blocks stay dark in both themes. */
+.highlight, pre {
+  margin: 1.5rem 0 1.75rem;
+  background: #10153a;
+  color: #e6edf3;
+}
+/* Code may be wider than the text: up to 52rem, centred on the column. */
+.post .highlight {
+  --code-w: min(52rem, calc(100vw - 2.5rem));
+  width: var(--code-w);
+  margin-left: calc((100% - var(--code-w)) / 2);
+}
+.highlight pre {
+  margin: 0;
+  padding: 1.15rem 1.4rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  tab-size: 4;
+  /* Long lines wrap instead of being cut off. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: transparent;
+  border: 1px solid #262d5c;
+}
+.highlight .line {
+  display: block;
+  padding-left: var(--indent, 2ch);
+  text-indent: calc(-1 * var(--indent, 2ch));
+}
+.highlight code { font-size: inherit; }
+
+.post-foot {
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+}
+
+@media (max-width: 40rem) {
+  body { font-size: 1.0625rem; }
+  .writeups li { grid-template-columns: 1fr; }
+  .highlight pre { padding: 0.9rem 0.9rem; font-size: 0.8125rem; line-height: 1.65; }
+  .name { font-size: 2.0625rem; }
+  .post h1 { font-size: 2.0625rem; }
+}
+
+@media print {
+  #sky, .theme-toggle { display: none; }
+  body { background: #fff; color: #000; }
+}
