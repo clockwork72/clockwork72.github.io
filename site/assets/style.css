@@ -112,9 +112,16 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 .intro { margin-top: 2.6rem; }
 
-.poster { margin: 0; width: min(18rem, 100%); }
-.poster img { display: block; width: 100%; height: auto; border-radius: 4px; }
-.poster figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+/* Poster centred under its heading, caption centred below it. */
+.poster { margin: 1.4rem auto 0; width: min(20rem, 100%); }
+.poster img {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  box-shadow: 0 10px 30px -12px rgba(12, 17, 48, 0.45);
+}
+.poster figcaption {
+  margin-top: 0.8rem; text-align: center; text-wrap: balance;
+  color: var(--muted); font-size: 0.9rem; line-height: 1.5;
+}
 .poster cite { font-style: italic; color: var(--text); }
 
 .spotify { display: block; border: 0; border-radius: 12px; background: var(--raised); }
