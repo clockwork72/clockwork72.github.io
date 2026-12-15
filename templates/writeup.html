@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,17 +8,19 @@
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{summary}">
   <meta property="og:type" content="article">
-  <meta name="theme-color" content="#0c1130">
+  <meta name="theme-color" content="#e8ecf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ClockworkSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/code.css">
   {math_head}
-  <script>try{{if(localStorage.getItem("theme")==="day")document.documentElement.setAttribute("data-theme","day")}}catch(e){{}}</script>
+  <script>try{{if(localStorage.getItem("theme")==="night")document.documentElement.removeAttribute("data-theme")}}catch(e){{}}</script>
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
-  <button class="theme-toggle" type="button" aria-pressed="false">
-    <span class="visually-hidden">Switch to daylight</span>
+  <button class="theme-toggle" type="button" aria-pressed="true">
+    <span class="visually-hidden">Switch to night sky</span>
     <svg class="icon-moon" viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M3 1h4v1H3zM2 2h2v1H2zM1 3h2v4H1zM2 7h2v1H2zM3 8h4v1H3zM7 7h1v1H7z"/></svg>
     <svg class="icon-sun" viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M4 0h2v1H4zM4 9h2v1H4zM0 4h1v2H0zM9 4h1v2H9zM3 3h4v4H3zM1 1h1v1H1zM8 1h1v1H8zM1 8h1v1H1zM8 8h1v1H8z"/></svg>
   </button>

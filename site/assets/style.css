@@ -1,6 +1,4 @@
-@import url("fonts.css");
-
-/* Night sky is the default. "Day" is the optional light theme. */
+/* Daylight is the default (data-theme="day" on <html>); without it, the night sky. */
 :root {
   --sky: #0c1130;
   --raised: #151b42;
@@ -10,7 +8,7 @@
   --link-hover: #c6f4eb;
   --rule: #272e5e;
   --pixel: "Departure Mono", ui-monospace, monospace;
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --serif: "Clockwork Serif", Georgia, "Times New Roman", serif;
   --mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
   color-scheme: dark;
 }
@@ -114,7 +112,7 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 .intro { margin-top: 2.6rem; }
 
-.spotify { display: block; border: 0; border-radius: 12px; }
+.spotify { display: block; border: 0; border-radius: 12px; background: var(--raised); }
 
 /* Hubble photo, wider than the text and pixelated like the sky (2 CSS px per pixel).
    At night its black sky is screened away so the nebula sits in the live star field. */
@@ -134,7 +132,8 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
   -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent);
   mask-image: radial-gradient(closest-side, #000 60%, transparent);
 }
-/* In daylight: the full-quality photo (lazy, so night visitors never download it). */
+/* In daylight: the full-quality photo. */
+.nebula picture { display: block; }
 .nebula .day-only { display: none; }
 :root[data-theme="day"] .nebula .night-only { display: none; }
 :root[data-theme="day"] .nebula .day-only { display: block; }
@@ -358,3 +357,5 @@ code {
   #sky, .theme-toggle { display: none; }
   body { background: #fff; color: #000; }
 }
+
+.math-display { overflow-x: auto; overflow-y: hidden; }

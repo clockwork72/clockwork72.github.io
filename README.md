@@ -5,7 +5,7 @@ Personal site. Plain HTML and a small Python build script, no theme or framework
 - `site/` home page, styles, scripts, fonts, images and CV, copied as is
 - `writeups/<slug>/index.md` CTF writeups (front matter: `title`, `date`, `summary`; `draft: true` hides one)
 - `templates/writeup.html` page template for writeups
-- `build.py` builds `_site/`: writeup pages, the list on the home page, code highlighting CSS, and redirects from the old Hugo URLs
+- `build.py` builds `_site/`: writeup pages, the list on the home page, code highlighting, redirects from the old Hugo URLs; it inlines and minifies the CSS, minifies the JavaScript, and renders math to HTML with `tools/katex-render.js` (needs node; without it, math is rendered in the browser)
 
 Run locally:
 
@@ -21,5 +21,5 @@ Pushing to `main` builds and deploys the site with GitHub Actions (`.github/work
 
 - Star positions: Yale Bright Star Catalog, 5th revised edition (Hoffleit & Warren), from the Harvard TDC copy.
 - Necklace Nebula image: NASA, ESA and the Hubble Heritage Team (STScI/AURA).
-- Fonts: Departure Mono by Helena Zhang and Source Serif 4 by Adobe, both SIL Open Font License 1.1.
+- Fonts: Departure Mono by Helena Zhang, and Clockwork Serif, a renamed Latin subset of Adobe's Source Serif 4; both SIL Open Font License 1.1.
 - Math: KaTeX, MIT License.

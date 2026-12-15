@@ -2,3 +2,5 @@ markdown==3.*
 pymdown-extensions==10.*
 Pygments==2.*
 PyYAML==6.*
+rcssmin==1.*
+rjsmin==1.*

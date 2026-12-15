@@ -12,13 +12,15 @@
     if (day) root.setAttribute("data-theme", "day");
     else root.removeAttribute("data-theme");
     if (save) { try { localStorage.setItem("theme", day ? "day" : "night"); } catch (e) {} }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", day ? "#e8ecf8" : "#0c1130");
     var btn = document.querySelector(".theme-toggle");
     if (btn) {
       btn.setAttribute("aria-pressed", day ? "true" : "false");
       btn.querySelector(".visually-hidden").textContent =
         day ? "Switch to night sky" : "Switch to daylight";
     }
-    if (!day) drawStars();
+    if (!day) startSky();
   }
 
   // ---------- seeded random, so each star keeps its own twinkle rhythm ----------
@@ -223,13 +225,32 @@
   }
 
   // About 11 frames a second; the sky turns, so stars are re-placed every minute.
+  // The loop stops in daylight and starts again at night.
+  var running = false, loading = false;
   function loop(ms) {
-    if (!isDay() && frame && ms - lastFrame > 90) {
+    if (isDay()) { running = false; return; }
+    if (frame && ms - lastFrame > 90) {
       lastFrame = ms;
       if (Date.now() - placedAt > 60000) place(Date.now());
       render(ms / 1000);
     }
     window.requestAnimationFrame(loop);
+  }
+
+  // The star catalog (40 KB) is only downloaded the first time it is night.
+  function startSky() {
+    if (!ctx) return;
+    if (catalog) {
+      drawStars();
+      if (!reduceMotion && !running) { running = true; window.requestAnimationFrame(loop); }
+      return;
+    }
+    if (loading || !window.fetch) return;
+    loading = true;
+    fetch("/assets/stars.json")
+      .then(function (r) { return r.json(); })
+      .then(function (data) { catalog = data; if (!isDay()) startSky(); })
+      .catch(function () { loading = false; });
   }
 
   // ---------- start ----------
@@ -243,14 +264,17 @@
     resizeTimer = setTimeout(drawStars, 150);
   });
 
-  if (ctx && window.fetch) {
-    fetch("/assets/stars.json")
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        catalog = data;
-        drawStars();
-        if (!reduceMotion) window.requestAnimationFrame(loop);
-      })
-      .catch(function () {});
+  // The Spotify player loads only when its section comes near the screen.
+  var frames = document.querySelectorAll("iframe[data-src]");
+  function loadFrame(f) { f.src = f.getAttribute("data-src"); f.removeAttribute("data-src"); }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.unobserve(e.target); loadFrame(e.target); }
+      });
+    }, { rootMargin: "300px 0px" });
+    for (var i = 0; i < frames.length; i++) io.observe(frames[i]);
+  } else {
+    for (var j = 0; j < frames.length; j++) loadFrame(frames[j]);
   }
 })();

@@ -10,6 +10,12 @@ Live: https://clockwork72.github.io (GitHub Pages, deployed by Actions from `mai
 - Three writeups live; LeetCode post kept as a draft.
 - Old URLs (`/winter/`, `/litcrypto/`, `/pathofsurvival/`, `/posts/`, ...) redirect to the new pages.
 
+## Speed (2026-12-15)
+
+- Light mode is the default; the star catalog (40 KB) and sky animation load only when someone switches to night.
+- Home page first load in daylight: about 70 KB in 6 requests (HTML with inlined CSS, 3 subset fonts, AVIF nebula, sky.js). Spotify player loads only when scrolled near.
+- Math is rendered at build time (no KaTeX JavaScript on pages). Writeup screenshot is AVIF/WebP (1.6 MB PNG removed).
+
 ## Next steps
 
 - Add the PoPETs DOI/link when the paper is out.

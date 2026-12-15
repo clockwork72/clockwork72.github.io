@@ -29,7 +29,7 @@ Writeup for the "Path of Survival" challenge from HTB Cyber Apocalypse CTF 2024.
 
 Upon starting the instance, we receive an IP and a port. Connecting to the service reveals what appears to be a game.
 
-<kbd> <img src="initial_view.png" alt="The game board: tiles of different terrain and the player icon" style="border-radius:2%" align="center" width = "100%" /> </kbd>
+<picture><source type="image/avif" srcset="initial_view.avif"><img src="initial_view.webp" alt="The game board: tiles of different terrain and the player icon" width="1296" height="714" loading="lazy" decoding="async" style="border-radius:2%;width:100%;height:auto"></picture>
 
 The game features multiple squares, each with a specific image representing its nature. There is also a player icon. Reading the rules, we learn that the objective is to travel between tiles to reach a weapon tile before time runs out.
 

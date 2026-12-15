@@ -4,16 +4,22 @@
 - Turns each writeups/<slug>/index.md into _site/writeups/<slug>/index.html.
 - Fills the writeup list on the home page.
 - Writes redirects from the old Hugo URLs.
+- Makes pages load fast: math rendered at build time (needs node; falls back to
+  KaTeX in the browser), CSS minified and inlined, JavaScript minified.
 
 Run:  pip install -r requirements.txt && python build.py
 """
 import datetime as dt
 import html
+import json
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 import markdown
+import rcssmin
+import rjsmin
 import yaml
 from pygments.formatters import HtmlFormatter
 
@@ -23,7 +29,8 @@ WRITEUPS = ROOT / "writeups"
 OUT = ROOT / "_site"
 TEMPLATE = (ROOT / "templates" / "writeup.html").read_text(encoding="utf-8")
 
-MATH_HEAD = """<link rel="stylesheet" href="/assets/katex/katex.min.css">
+MATH_CSS = '<link rel="stylesheet" href="/assets/katex/katex.min.css">'
+MATH_HEAD = MATH_CSS + """
   <script defer src="/assets/katex/katex.min.js"></script>
   <script defer src="/assets/katex/auto-render.min.js"
     onload="renderMathInElement(document.querySelector('.post'),{delimiters:[{left:'\\\\[',right:'\\\\]',display:true},{left:'\\\\(',right:'\\\\)',display:false}]})"></script>"""
@@ -136,6 +143,54 @@ def render(md_text):
     return body, toc
 
 
+MATH = re.compile(r'<(span|div) class="arithmatex">(.*?)</\1>', re.S)
+
+
+def prerender_math(body):
+    """Turn arithmatex placeholders into KaTeX HTML with node. None if node is missing."""
+    found = MATH.findall(body)
+    if not found:
+        return body
+    items = []
+    for tag, inner in found:
+        tex = html.unescape(inner).strip()
+        tex = tex[2:-2] if tex[:2] in ("\\(", "\\[") else tex
+        items.append([tex, tag == "div"])
+    try:
+        res = subprocess.run(
+            ["node", str(ROOT / "tools" / "katex-render.js")],
+            input=json.dumps(items), capture_output=True, text=True, check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    rendered = iter(json.loads(res.stdout))
+
+    def one(m):
+        out = next(rendered)
+        return f'<div class="math-display">{out}</div>' if m.group(1) == "div" else out
+
+    return MATH.sub(one, body)
+
+
+def lazy_images(body):
+    return re.sub(r"<img (?![^>]*\bloading=)", '<img loading="lazy" decoding="async" ', body)
+
+
+def inline_css(out_dir, code_css):
+    """Put the (small) stylesheets straight into each page: no extra round trip."""
+    src = OUT / "assets"
+    main_css = rcssmin.cssmin((src / "fonts.css").read_text(encoding="utf-8") + (src / "style.css").read_text(encoding="utf-8"))
+    code_css = rcssmin.cssmin(code_css)
+    for page in out_dir.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        new = text.replace('<link rel="stylesheet" href="/assets/style.css">', f"<style>{main_css}</style>")
+        new = new.replace('<link rel="stylesheet" href="/assets/code.css">', f"<style>{code_css}</style>")
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+    (src / "fonts.css").unlink()
+    (src / "style.css").unlink()
+
+
 def redirect_page(target):
     t = html.escape(target, quote=True)
     return (
@@ -152,10 +207,8 @@ def main():
     shutil.copytree(SRC, OUT)
 
     formatter = HtmlFormatter(style="github-dark")
-    (OUT / "assets" / "code.css").write_text(
-        formatter.get_style_defs(".highlight") + "\n.highlight { background: #10153a; }\n.highlight pre { background: transparent; }\n",
-        encoding="utf-8",
-    )
+    code_css = formatter.get_style_defs(".highlight") + "\n.highlight { background: #10153a; }\n.highlight pre { background: transparent; }\n"
+    math_in_browser = False
 
     posts = []
     for md_file in sorted(WRITEUPS.glob("*/index.md")):
@@ -167,6 +220,15 @@ def main():
         date = to_date(meta["date"])
         summary = str(meta.get("summary") or meta.get("description") or "")
         body, toc = render(md_text)
+        body = lazy_images(body)
+        math_head = ""
+        if "arithmatex" in body:
+            done = prerender_math(body)
+            if done is None:
+                math_in_browser = True
+                math_head = MATH_HEAD
+            else:
+                body, math_head = done, MATH_CSS
 
         page = TEMPLATE.format(
             title=html.escape(title),
@@ -175,7 +237,7 @@ def main():
             date_long=date.strftime("%B %Y"),
             toc=toc,
             body=body,
-            math_head=MATH_HEAD if "arithmatex" in body else "",
+            math_head=math_head,
         )
         dest = OUT / "writeups" / slug
         dest.mkdir(parents=True, exist_ok=True)
@@ -204,7 +266,14 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(redirect_page(new), encoding="utf-8")
 
-    print(f"built {len(posts)} writeups into {OUT}")
+    inline_css(OUT, code_css)
+    js = OUT / "assets" / "sky.js"
+    js.write_text(rjsmin.jsmin(js.read_text(encoding="utf-8")), encoding="utf-8")
+    if not math_in_browser:
+        for f in ("katex.min.js", "auto-render.min.js"):
+            (OUT / "assets" / "katex" / f).unlink()
+
+    print(f"built {len(posts)} writeups into {OUT}" + (" (math rendered in the browser: node not found)" if math_in_browser else ""))
 
 
 if __name__ == "__main__":
