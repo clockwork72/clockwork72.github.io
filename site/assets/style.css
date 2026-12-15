@@ -124,6 +124,48 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 }
 .poster cite { font-style: italic; color: var(--text); }
 
+/* Two photo postcards, tilted and overlapping like prints on a table.
+   Wider than the text column, like the nebula. Hover or focus brings one forward. */
+.postcards {
+  --fig-w: min(52rem, calc(100vw - 2.5rem));
+  width: var(--fig-w);
+  margin: 1.6rem 0 1rem calc((100% - var(--fig-w)) / 2);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: start;
+}
+.card {
+  margin: 0;
+  padding: 0.55rem 0.55rem 0;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(12, 17, 48, 0.2), 0 18px 40px -18px rgba(12, 17, 48, 0.55);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+}
+.card-a { grid-area: 1 / 1 / 2 / 8; margin-top: 0.5rem; transform: rotate(-2.6deg); z-index: 1; }
+.card-b { grid-area: 1 / 6 / 2 / 13; margin-top: 5rem; transform: rotate(2deg); z-index: 2; }
+.card:hover, .card:focus-within {
+  z-index: 3;
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 1px 2px rgba(12, 17, 48, 0.2), 0 28px 60px -20px rgba(12, 17, 48, 0.6);
+}
+.card a { display: block; }
+.card a:focus-visible { outline-offset: -4px; }
+.card img { display: block; width: 100%; height: auto; outline: 1px solid rgba(12, 17, 48, 0.08); outline-offset: -1px; }
+.card figcaption {
+  padding: 0.5rem 0.2rem 0.6rem;
+  font-family: var(--pixel);
+  font-size: 0.875rem;
+  color: #3a4066;
+}
+@media (max-width: 40rem) {
+  .postcards { grid-template-columns: 1fr; row-gap: 1.2rem; }
+  .card-a, .card-b { grid-area: auto; margin-top: 0; }
+  .card-a { transform: rotate(-1.5deg); }
+  .card-b { transform: rotate(1.2deg); }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
 .spotify { display: block; border: 0; border-radius: 12px; background: var(--raised); }
 
 /* Hubble photo, wider than the text and pixelated like the sky (2 CSS px per pixel).
