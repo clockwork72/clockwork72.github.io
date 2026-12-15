@@ -138,12 +138,6 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 .card { flex: var(--ar) 1 0; min-width: 0; margin: 0; }
 .card a { display: block; }
 .card img { display: block; width: 100%; height: auto; border-radius: 3px; }
-.card figcaption {
-  margin-top: 0.6rem;
-  font-family: var(--pixel);
-  font-size: 0.875rem;
-  color: var(--muted);
-}
 @media (max-width: 40rem) {
   .postcards { gap: 2rem; }
   .photo-row { flex-direction: column; gap: 2rem; }
