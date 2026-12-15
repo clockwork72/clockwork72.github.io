@@ -23,6 +23,8 @@ import rcssmin
 import rjsmin
 import yaml
 from pygments.formatters import HtmlFormatter
+from pygments.style import Style
+from pygments.styles import get_style_by_name
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "site"
@@ -177,6 +179,33 @@ def lazy_images(body):
     return re.sub(r"<img (?![^>]*\bloading=)", '<img loading="lazy" decoding="async" ', body)
 
 
+# Code colours: GitHub's dark theme at night, its light counterpart in daylight.
+DARK_TO_LIGHT = {
+    "#e6edf3": "#1f2328", "#f85149": "#cf222e", "#ff7b72": "#cf222e", "#79c0ff": "#0550ae",
+    "#f0883e": "#953800", "#ffa657": "#953800", "#d2a8ff": "#8250df", "#7ee787": "#116329",
+    "#a5d6ff": "#0a3069", "#8b949e": "#59636e", "#6e7681": "#59636e", "#490202": "#ffebe9",
+    "#ffa198": "#82071e", "#0f5323": "#dafbe1", "#56d364": "#116329",
+}
+CODE_BG = {"night": "#10153a", "day": "#f6f8fc"}
+
+
+def code_css():
+    dark = get_style_by_name("github-dark")
+    light = type("GithubLight", (Style,), {
+        "styles": {t: re.sub(r"#[0-9a-fA-F]{6}", lambda m: DARK_TO_LIGHT[m.group(0).lower()], v)
+                   for t, v in dark.styles.items()},
+        "background_color": CODE_BG["day"],
+        "highlight_color": "#fff8c5",
+    })
+    night_sel, day_sel = ':root:not([data-theme="day"]) .highlight', ':root[data-theme="day"] .highlight'
+    return (
+        HtmlFormatter(style=dark).get_style_defs(night_sel)
+        + HtmlFormatter(style=light).get_style_defs(day_sel)
+        + f"\n{night_sel} {{ background: {CODE_BG['night']}; }}\n{day_sel} {{ background: {CODE_BG['day']}; }}\n"
+        + ".highlight pre { background: transparent; }\n"
+    )
+
+
 def inline_css(out_dir, code_css):
     """Put the (small) stylesheets straight into each page: no extra round trip."""
     src = OUT / "assets"
@@ -207,8 +236,7 @@ def main():
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
 
-    formatter = HtmlFormatter(style="github-dark")
-    code_css = formatter.get_style_defs(".highlight") + "\n.highlight { background: #10153a; }\n.highlight pre { background: transparent; }\n"
+    css_for_code = code_css()
     math_in_browser = False
 
     posts = []
@@ -267,7 +295,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(redirect_page(new), encoding="utf-8")
 
-    inline_css(OUT, code_css)
+    inline_css(OUT, css_for_code)
     js = OUT / "assets" / "sky.js"
     js.write_text(rjsmin.jsmin(js.read_text(encoding="utf-8")), encoding="utf-8")
     # Version the script URL, so a browser never pairs a new page with an old cached script.

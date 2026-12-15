@@ -307,12 +307,17 @@ code {
   background: var(--raised);
 }
 
-/* Code blocks stay dark in both themes. */
+/* Code blocks: dark at night, light in daylight (token colours come from build.py). */
 .highlight, pre {
   margin: 1.5rem 0 1.75rem;
   background: #10153a;
   color: #e6edf3;
 }
+:root[data-theme="day"] .highlight, :root[data-theme="day"] pre {
+  background: #f6f8fc;
+  color: #1f2328;
+}
+:root[data-theme="day"] .highlight pre { border-color: var(--rule); }
 /* Code may be wider than the text: up to 52rem, centred on the column. */
 .post .highlight {
   --code-w: min(52rem, calc(100vw - 2.5rem));
