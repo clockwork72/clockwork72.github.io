@@ -6,7 +6,7 @@ Live: https://clockwork72.github.io (GitHub Pages, deployed by Actions from `mai
 
 - Hugo/LoveIt site replaced by a custom static site (`build.py`).
 - Night sky: real stars above Rabat at the current time (Yale BSC, mag <= 6), Milky Way band, twinkling; light/dark toggle (dark by default).
-- Home: intro, research (PoPETs 2027 paper), CTF results, writeups list, Necklace Nebula figure, research playlist (Spotify embed).
+- Home: intro, research (PoPETs 2027 paper), CTF results, writeups list, Necklace Nebula figure, research playlist (Spotify embed), "Gem" (Frieren poster), Postcards (4 approved collages from ~/Photomap-Instagram/Approved: Bali, Windows, Genoa at dusk, Milan trattoria; frameless, equal-height rows, no motion).
 - Three writeups live; LeetCode post kept as a draft.
 - Old URLs (`/winter/`, `/litcrypto/`, `/pathofsurvival/`, `/posts/`, ...) redirect to the new pages.
 
