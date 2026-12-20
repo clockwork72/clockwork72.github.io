@@ -124,26 +124,6 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 }
 .poster cite { font-style: italic; color: var(--text); }
 
-/* Photos in rows of equal height (each grows in proportion to its aspect
-   ratio, so none is cropped), with room around each one. As wide as the
-   nebula; one per row on phones. No frames, no motion. */
-.postcards {
-  --fig-w: min(52rem, calc(100vw - 2.5rem));
-  width: var(--fig-w);
-  margin: 1.6rem 0 0 calc((100% - var(--fig-w)) / 2);
-  display: grid;
-  gap: 2.75rem;
-}
-.photo-row { display: flex; gap: 2.5rem; align-items: flex-start; }
-.card { flex: var(--ar) 1 0; min-width: 0; margin: 0; }
-.card a { display: block; }
-.card img { display: block; width: 100%; height: auto; border-radius: 3px; }
-@media (max-width: 40rem) {
-  .postcards { gap: 2rem; }
-  .photo-row { flex-direction: column; gap: 2rem; }
-  .card { flex: none; width: 100%; }
-}
-
 .spotify { display: block; border: 0; border-radius: 12px; background: var(--raised); }
 
 /* Hubble photo, wider than the text and pixelated like the sky (2 CSS px per pixel).
