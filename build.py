@@ -291,6 +291,8 @@ def main():
     )
 
     for old, new in REDIRECTS.items():
+        if new.startswith("/writeups/") and not (OUT / new.lstrip("/") / "index.html").exists():
+            new = "/#writeups"
         d = OUT / old
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(redirect_page(new), encoding="utf-8")

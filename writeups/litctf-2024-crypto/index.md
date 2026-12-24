@@ -3,7 +3,7 @@ weight: 1
 title: "LIT CTF 2024 - Crypto writeups"
 date: 2024-08-11T16:37:00+06:00
 lastmod: 2024-08-11T16:37:00+06:00
-draft: false
+draft: true
 author: "nh72"
 description: "LIT Crypto Writeups"
 summary: "Two RSA challenges, Symmetric RSA and Truly Symmetric RSA, solved with modular arithmetic and Coppersmith's method."

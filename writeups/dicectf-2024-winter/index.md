@@ -3,7 +3,7 @@ weight: 1
 title: "DiceCTF 2024 - Winter"
 date: 2024-02-15T16:37:00+06:00
 lastmod: 2024-02-15T16:37:00+06:00
-draft: false
+draft: true
 author: "nh72"
 description: "Writeup for the winter Cryptography challenge."
 summary: "Forging a Winternitz one-time signature."
