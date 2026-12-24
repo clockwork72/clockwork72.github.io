@@ -8,9 +8,9 @@ Live: https://clockwork72.github.io (GitHub Pages, deployed by Actions from `mai
 
 - Hugo/LoveIt site replaced by a custom static site (`build.py`).
 - Night sky: real stars above Rabat at the current time (Yale BSC, mag <= 6), Milky Way band, twinkling; light/dark toggle (dark by default).
-- Home: intro, research (PoPETs 2027 paper), CTF results, writeups list, Necklace Nebula figure, research playlist (Spotify embed), "Gem" (Frieren poster).
-- Path of Survival is live. DiceCTF Winter and LIT CTF are drafts pending revision. LeetCode is also a draft.
-- Old URLs (`/winter/`, `/litcrypto/`, `/pathofsurvival/`, `/posts/`, ...) redirect to the new pages.
+- Home: intro, research (PoPETs 2027 paper), CTF results, Necklace Nebula figure, research playlist (Spotify embed), "Gem" (Frieren poster).
+- The heading now reads “PhD student at UM6P, Rabat”. All writeups are drafts and the homepage section has been removed.
+- Old URLs (`/winter/`, `/litcrypto/`, `/pathofsurvival/`, `/posts/`, ...) redirect to the homepage.
 
 ## Speed (2026-12-15)
 

@@ -5,7 +5,7 @@ Personal site. Plain HTML and a small Python build script, no theme or framework
 - `site/` home page, styles, scripts, fonts, images and CV, copied as is
 - `writeups/<slug>/index.md` CTF writeups (front matter: `title`, `date`, `summary`; `draft: true` hides one)
 - `templates/writeup.html` page template for writeups
-- `build.py` builds `_site/`: writeup pages, the list on the home page, code highlighting, redirects from the old Hugo URLs; it inlines and minifies the CSS, minifies the JavaScript, and renders math to HTML with `tools/katex-render.js` (needs node; without it, math is rendered in the browser)
+- `build.py` builds `_site/`: writeup pages, code highlighting, redirects from the old Hugo URLs; it inlines and minifies the CSS, minifies the JavaScript, and renders math to HTML with `tools/katex-render.js` (needs node; without it, math is rendered in the browser)
 
 Run locally:
 

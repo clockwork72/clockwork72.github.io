@@ -3,7 +3,7 @@ weight: 1
 title: "HTB Cyber Apocalypse 2024 - Path of Survival"  
 date: 2024-01-29T16:37:00+06:00  
 lastmod: 2024-01-29T16:37:00+06:00  
-draft: false  
+draft: true
 author: "nh72"
 description: "Writeup for Path of Survival Misc Challenge."
 summary: "Pathfinding with A* through a timed tile game."

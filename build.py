@@ -2,7 +2,6 @@
 
 - Copies everything in site/ (home page, assets, CV, favicon).
 - Turns each writeups/<slug>/index.md into _site/writeups/<slug>/index.html.
-- Fills the writeup list on the home page.
 - Writes redirects from the old Hugo URLs.
 - Makes pages load fast: math rendered at build time (needs node; falls back to
   KaTeX in the browser), CSS minified and inlined, JavaScript minified.
@@ -44,9 +43,9 @@ REDIRECTS = {
     "litcrypto": "/writeups/litctf-2024-crypto/",
     "pathofsurvival": "/writeups/htb-ca-2024-path-of-survival/",
     "minspeed": "/",
-    "posts": "/#writeups",
-    "tags": "/#writeups",
-    "categories": "/#writeups",
+    "posts": "/",
+    "tags": "/",
+    "categories": "/",
     "aboutme": "/",
 }
 
@@ -239,7 +238,7 @@ def main():
     css_for_code = code_css()
     math_in_browser = False
 
-    posts = []
+    post_count = 0
     for md_file in sorted(WRITEUPS.glob("*/index.md")):
         meta, md_text = read_post(md_file)
         if meta.get("draft"):
@@ -274,25 +273,11 @@ def main():
         for asset in md_file.parent.iterdir():
             if asset.name != "index.md" and asset.is_file():
                 shutil.copy2(asset, dest / asset.name)
-        posts.append((date, slug, title, summary))
-
-    posts.sort(reverse=True)
-    items = "\n".join(
-        f'        <li><time datetime="{d.isoformat()}">{d.strftime("%b %Y")}</time>'
-        f'<div><a href="/writeups/{s}/">{html.escape(t)}</a><p>{html.escape(sm)}</p></div></li>'
-        for d, s, t, sm in posts
-    )
-    index = OUT / "index.html"
-    index.write_text(
-        index.read_text(encoding="utf-8").replace(
-            "<!-- WRITEUPS -->", f'<ul class="writeups">\n{items}\n      </ul>'
-        ),
-        encoding="utf-8",
-    )
+        post_count += 1
 
     for old, new in REDIRECTS.items():
         if new.startswith("/writeups/") and not (OUT / new.lstrip("/") / "index.html").exists():
-            new = "/#writeups"
+            new = "/"
         d = OUT / old
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(redirect_page(new), encoding="utf-8")
@@ -310,7 +295,7 @@ def main():
         for f in ("katex.min.js", "auto-render.min.js"):
             (OUT / "assets" / "katex" / f).unlink()
 
-    print(f"built {len(posts)} writeups into {OUT}" + (" (math rendered in the browser: node not found)" if math_in_browser else ""))
+    print(f"built {post_count} writeups into {OUT}" + (" (math rendered in the browser: node not found)" if math_in_browser else ""))
 
 
 if __name__ == "__main__":
