@@ -6,7 +6,7 @@ Live: https://clockwork72.github.io (GitHub Pages, deployed by Actions from `mai
 
 - Headings and the site name use self-hosted Acari Sans Medium. Body text stays in Clockwork Serif. The Latin WOFF2 subset and license are in `site/assets/fonts/`.
 - The research playlist shows Halcyon’s cover from `site/assets/img/halcyon.jpg` and a direct Spotify link. “Show player” loads the 152 px embed. “Show cover” unloads it.
-- Postcards after Gem shows Bali, Genoa at dusk and the Milan trattoria. The gallery uses the original AVIF and JPEG files in `site/assets/img/`.
+- Postcards features the approved Nusa Penida collage with dolphins, Genoa at dusk and the Milan trattoria. The gallery uses AVIF and JPEG files in `site/assets/img/`.
 - The homepage, link previews, page titles and navigation now use Soufiane Essahli.
 
 - Hugo/LoveIt site replaced by a custom static site (`build.py`).
