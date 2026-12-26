@@ -1,11 +1,11 @@
-/* Departure Mono (Helena Zhang) and Clockwork Serif (a Latin subset of Adobe's
-   Source Serif 4), both SIL Open Font License 1.1. Licenses sit next to the files. */
+/* Latin subsets of Acari Sans and Adobe's Source Serif 4 (Clockwork Serif).
+   Both use the SIL Open Font License 1.1. Licenses sit next to the files. */
 @font-face {
-  font-family: "Departure Mono";
+  font-family: "Acari Sans";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   font-display: swap;
-  src: url(/assets/fonts/DepartureMono-Regular.woff2) format("woff2");
+  src: url(/assets/fonts/AcariSans-Medium.woff2) format("woff2");
 }
 @font-face {
   font-family: "Clockwork Serif";

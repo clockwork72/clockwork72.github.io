@@ -2,12 +2,13 @@
 
 Live: https://clockwork72.github.io (GitHub Pages, deployed by Actions from `main`).
 
-## Current state (2026-12-24)
+## Current state (2026-12-26)
 
+- Headings and the site name use self-hosted Acari Sans Medium. Body text stays in Clockwork Serif. The Latin WOFF2 subset and license are in `site/assets/fonts/`.
 - The homepage, link previews, page titles and navigation now use Soufiane Essahli.
 
 - Hugo/LoveIt site replaced by a custom static site (`build.py`).
-- Night sky: real stars above Rabat at the current time (Yale BSC, mag <= 6), Milky Way band, twinkling; light/dark toggle (dark by default).
+- The theme switch defaults to daylight. Night mode shows the sky above Rabat at the current time (Yale BSC, mag <= 6), the Milky Way and twinkling stars.
 - Home: intro, research (PoPETs 2027 paper), CTF results, Necklace Nebula figure, research playlist (Spotify embed), "Gem" (Frieren poster).
 - The heading now reads “PhD student at UM6P, Rabat”. All writeups are drafts and the homepage section has been removed.
 - Old URLs (`/winter/`, `/litcrypto/`, `/pathofsurvival/`, `/posts/`, ...) redirect to the homepage.

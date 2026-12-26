@@ -21,5 +21,5 @@ Pushing to `main` builds and deploys the site with GitHub Actions (`.github/work
 
 - Star positions: Yale Bright Star Catalog, 5th revised edition (Hoffleit & Warren), from the Harvard TDC copy.
 - Necklace Nebula image: NASA, ESA and the Hubble Heritage Team (STScI/AURA).
-- Fonts: Departure Mono by Helena Zhang, and Clockwork Serif, a renamed Latin subset of Adobe's Source Serif 4; both SIL Open Font License 1.1.
+- The site hosts Latin subsets of [Acari Sans Medium](https://fontsource.org/fonts/acari-sans) for headings and Adobe's Source Serif 4 (renamed Clockwork Serif) for body text. Both use the SIL Open Font License 1.1.
 - Math: KaTeX, MIT License.

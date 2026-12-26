@@ -7,7 +7,6 @@
   --link: #8fe3d4;      /* [O III] 500.7 nm, the teal of planetary nebulae */
   --link-hover: #c6f4eb;
   --rule: #272e5e;
-  --pixel: "Departure Mono", ui-monospace, monospace;
   --serif: "Clockwork Serif", Georgia, "Times New Roman", serif;
   --mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
   color-scheme: dark;
@@ -42,6 +41,11 @@ body {
   font-optical-sizing: auto;
   font-variant-numeric: oldstyle-nums proportional-nums;
   text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .topbar a {
+  font-family: "Acari Sans", system-ui, sans-serif;
+  font-weight: 500;
 }
 
 /* Star field: drawn small, scaled up without smoothing so stars stay square. */
@@ -83,9 +87,7 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 .name {
   margin: 0;
-  font-family: var(--pixel);
-  font-weight: 400;
-  font-size: 3.4375rem; /* 55px: Departure Mono is drawn on an 11px grid */
+  font-size: 3.4375rem;
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
@@ -104,8 +106,6 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 .home h2 {
   margin: 3.2rem 0 0.9rem;
-  font-family: var(--pixel);
-  font-weight: 400;
   font-size: 1.375rem;
   line-height: 1.2;
 }
@@ -243,7 +243,6 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 .topbar { padding-top: 1.6rem; }
 .topbar a {
-  font-family: var(--pixel);
   font-size: 1rem;
   text-decoration: none;
   color: var(--text);
@@ -252,8 +251,6 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 .post h1 {
   margin: 3rem 0 0.4rem;
-  font-family: var(--pixel);
-  font-weight: 400;
   font-size: 2.75rem;
   line-height: 1.15;
 }
@@ -263,8 +260,6 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
   font-size: 1rem;
 }
 .post h2, .post h3, .post h4 {
-  font-family: var(--pixel);
-  font-weight: 400;
   line-height: 1.25;
   margin: 2.4rem 0 0.7rem;
 }
