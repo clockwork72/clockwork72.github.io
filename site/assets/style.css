@@ -1,4 +1,4 @@
-/* Daylight is the default (data-theme="day" on <html>); without it, the night sky. */
+/* The night sky is the default. A saved daylight choice sets data-theme="day". */
 :root {
   --sky: #0c1130;
   --raised: #151b42;
