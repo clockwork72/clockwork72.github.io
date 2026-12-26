@@ -5,6 +5,7 @@ Live: https://clockwork72.github.io (GitHub Pages, deployed by Actions from `mai
 ## Current state (2026-12-26)
 
 - Headings and the site name use self-hosted Acari Sans Medium. Body text stays in Clockwork Serif. The Latin WOFF2 subset and license are in `site/assets/fonts/`.
+- The research playlist shows Halcyon’s cover from `site/assets/img/halcyon.jpg` and a direct Spotify link. “Show player” loads the 152 px embed. “Show cover” unloads it.
 - Postcards after Gem shows Bali, Genoa at dusk and the Milan trattoria. The gallery uses the original AVIF and JPEG files in `site/assets/img/`.
 - The homepage, link previews, page titles and navigation now use Soufiane Essahli.
 
@@ -17,7 +18,7 @@ Live: https://clockwork72.github.io (GitHub Pages, deployed by Actions from `mai
 ## Speed (2026-12-15)
 
 - Light mode is the default; the star catalog (40 KB) and sky animation load only when someone switches to night.
-- Home page first load in daylight: about 70 KB in 6 requests (HTML with inlined CSS, 3 subset fonts, AVIF nebula, sky.js). Spotify player loads only when scrolled near.
+- Home page first load in daylight: about 70 KB in 6 requests (HTML with inlined CSS, 3 subset fonts, AVIF nebula, sky.js). The Spotify player now loads only on request.
 - Math is rendered at build time (no KaTeX JavaScript on pages). Writeup screenshot is AVIF/WebP (1.6 MB PNG removed).
 
 ## Next steps

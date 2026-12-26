@@ -264,17 +264,20 @@
     resizeTimer = setTimeout(drawStars, 150);
   });
 
-  // The Spotify player loads only when its section comes near the screen.
-  var frames = document.querySelectorAll("iframe[data-src]");
-  function loadFrame(f) { f.src = f.getAttribute("data-src"); f.removeAttribute("data-src"); }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { io.unobserve(e.target); loadFrame(e.target); }
-      });
-    }, { rootMargin: "300px 0px" });
-    for (var i = 0; i < frames.length; i++) io.observe(frames[i]);
-  } else {
-    for (var j = 0; j < frames.length; j++) loadFrame(frames[j]);
+  // Load Spotify on request. Unload it on close so hidden audio cannot keep playing.
+  var playerToggle = document.querySelector(".playlist-toggle");
+  if (playerToggle) {
+    var player = document.getElementById("playlist-player");
+    var cover = document.querySelector(".playlist-cover");
+    playerToggle.hidden = false;
+    playerToggle.addEventListener("click", function () {
+      var show = player.hidden;
+      cover.hidden = show;
+      player.hidden = !show;
+      playerToggle.setAttribute("aria-expanded", String(show));
+      playerToggle.querySelector("span").textContent = show ? "Show cover" : "Show player";
+      if (show) player.src = player.dataset.src;
+      else player.removeAttribute("src");
+    });
   }
 })();
