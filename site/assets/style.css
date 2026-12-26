@@ -126,18 +126,29 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 .spotify { display: block; border: 0; border-radius: 12px; background: var(--raised); }
 
-/* Hubble photo, wider than the text and pixelated like the sky (2 CSS px per pixel).
-   At night its black sky is screened away so the nebula sits in the live star field. */
-.nebula {
+/* Center the wider images on the text column. */
+.nebula, .postcards {
   --fig-w: min(52rem, calc(100vw - 2.5rem));
   width: var(--fig-w);
   margin: 2.8rem 0 0 calc((100% - var(--fig-w)) / 2);
 }
-.nebula img {
+.nebula img, .postcards img {
   display: block;
   width: 100%;
   height: auto;
 }
+
+/* Bali spans the gallery. Genoa and Milan share a row at equal height. */
+.postcards {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  gap: 2.75rem 2.5rem;
+  margin-top: 1.6rem;
+}
+.postcards a:first-child { grid-column: 1 / -1; }
+.postcards img { border-radius: 3px; }
+
+/* Screen away the Hubble photo's black sky so the nebula sits in the star field. */
 .nebula .night-only {
   image-rendering: pixelated;
   mix-blend-mode: screen;
@@ -336,6 +347,7 @@ code {
 
 @media (max-width: 40rem) {
   body { font-size: 1.0625rem; }
+  .postcards { grid-template-columns: 100%; gap: 2rem; }
   .highlight pre { padding: 0.9rem 0.9rem; font-size: 0.8125rem; line-height: 1.65; }
   .name { font-size: clamp(1.5rem, 8.5vw, 2.0625rem); }
   .post h1 { font-size: 2.0625rem; }

@@ -5,6 +5,7 @@ Live: https://clockwork72.github.io (GitHub Pages, deployed by Actions from `mai
 ## Current state (2026-12-26)
 
 - Headings and the site name use self-hosted Acari Sans Medium. Body text stays in Clockwork Serif. The Latin WOFF2 subset and license are in `site/assets/fonts/`.
+- Postcards after Gem shows Bali, Genoa at dusk and the Milan trattoria. The gallery uses the original AVIF and JPEG files in `site/assets/img/`.
 - The homepage, link previews, page titles and navigation now use Soufiane Essahli.
 
 - Hugo/LoveIt site replaced by a custom static site (`build.py`).
