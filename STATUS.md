@@ -4,7 +4,7 @@ Live: https://clockwork72.github.io (GitHub Pages, deployed by Actions from `mai
 
 ## Current state (2026-12-27)
 
-- The public CV lists the $10,000 HackerOne bounty for a CVSS 9.9 vulnerability under Security Achievements on page 2.
+- The one-page public CV uses Acari Sans and Clockwork Serif. It leads with the forthcoming PoPETs paper and selected security achievements, including the $10,000 HackerOne bounty for a CVSS 9.9 vulnerability. The “website” link opens the homepage.
 
 - Headings and the site name use self-hosted Acari Sans Medium. Body text stays in Clockwork Serif. The Latin WOFF2 subset and license are in `site/assets/fonts/`.
 - The research playlist shows Halcyon’s cover from `site/assets/img/halcyon.jpg` and a direct Spotify link. “Show player” loads the 152 px embed. “Show cover” unloads it.
